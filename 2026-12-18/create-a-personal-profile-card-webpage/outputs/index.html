@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Taniya Das — Aspiring Software Engineer, focused on full-stack development and AI.">
+  <title>Taniya Das | Software Engineering Portfolio</title>
+  <script>
+    try {
+      const saved = localStorage.getItem('taniya-theme');
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+        ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (error) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f5fa;
+      --surface: #ffffff;
+      --ink: #182238;
+      --muted: #526078;
+      --line: #dce1ed;
+      --accent: #5145bf;
+      --soft: #eeecff;
+      --hero: #20214a;
+      --shadow: 0 14px 40px rgba(35, 42, 82, .08);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101522;
+      --surface: #1a2233;
+      --ink: #f1f3ff;
+      --muted: #b1bdd4;
+      --line: #344057;
+      --accent: #b3a9ff;
+      --soft: #302b54;
+      --hero: #20214a;
+      --shadow: 0 14px 40px rgba(0, 0, 0, .22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 3px solid #8477ff; outline-offset: 4px; }
+    .shell { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.03em; }
+    .monogram {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #5145bf;
+      color: white;
+      font-size: 15px;
+      letter-spacing: -.05em;
+    }
+    .theme-toggle, .copy {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 14px;
+      font-weight: 600;
+    }
+    .theme-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+    .theme-toggle svg, .copy svg { width: 18px; height: 18px; flex: none; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.5fr .8fr;
+      align-items: center;
+      gap: 24px;
+      padding: clamp(28px, 5vw, 60px);
+      min-height: 310px;
+      border-radius: 26px;
+      color: #fff;
+      background: radial-gradient(ellipse at 95% 15%, #554ca0 0%, transparent 55%),
+                  linear-gradient(125deg, #20214a, #292657);
+      box-shadow: var(--shadow);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .hero .eyebrow { color: #c4bbff; }
+    h1 { margin: 0; font-size: clamp(42px, 6vw, 76px); line-height: 1.06; letter-spacing: -.065em; }
+    .role { margin: 14px 0 0; color: #dedcff; font-size: clamp(16px, 2.3vw, 23px); }
+    .hero-art { width: 100%; max-width: 290px; justify-self: center; }
+    .section { margin-top: 36px; }
+    .section-heading { margin: 0 0 16px; }
+    .section-heading .eyebrow { color: var(--accent); margin-bottom: 3px; }
+    h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.25; letter-spacing: -.04em; }
+    .skills, .stack { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; margin: 0; list-style: none; }
+    .skills li, .stack li {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 600;
+    }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .project summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .project summary > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+    .project summary::-webkit-details-marker { display: none; }
+    .project-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      flex: none;
+      border-radius: 14px;
+      background: var(--soft);
+      color: var(--accent);
+    }
+    .project-icon svg { width: 24px; height: 24px; }
+    .project-title { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.025em; }
+    .project-hint { display: block; font-size: 13px; color: var(--muted); }
+    .chevron { margin-left: auto; color: var(--accent); font-size: 22px; line-height: 1; transition: transform .2s; }
+    details[open] .chevron { transform: rotate(180deg); }
+    .project-body { padding: 0 22px 22px; border-top: 1px solid var(--line); }
+    .project-body p { color: var(--muted); margin: 16px 0; }
+    .stack-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .stack li { font-size: 12px; padding: 4px 10px; border: 0; color: var(--accent); background: var(--soft); }
+    .project { transition: border-color .2s, box-shadow .2s; }
+    .project:hover, .project:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 18px 44px rgba(81, 69, 191, .15);
+    }
+    .project summary:focus-visible { outline-offset: -4px; border-radius: 18px; }
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-top: 18px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--accent);
+      background: var(--soft);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .repo-link:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(81, 69, 191, .18);
+      transform: translateY(-2px);
+    }
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+    .contact p { margin: 4px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+    .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .copy { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--surface); border-color: transparent; }
+    .social { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 10px; font-weight: 600; text-decoration: none; }
+    .social:hover { text-decoration: underline; }
+    .status { min-height: 1.5em; margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    footer { padding: 16px 0 28px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 700px) {
+      .shell { width: min(calc(100% - 32px), 540px); }
+      .topbar { min-height: 66px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .hero-art { max-width: 170px; justify-self: end; }
+      .projects { grid-template-columns: minmax(0, 1fr); }
+      .section { margin-top: 28px; }
+      .contact { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="monogram" aria-hidden="true">TD</span><span>Portfolio</span></div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="profile-name">
+        <div class="hero-content">
+          <p class="eyebrow">Software engineering portfolio</p>
+          <h1 id="profile-name">Taniya Das</h1>
+          <p class="role">Aspiring Software Engineer | Full-Stack &amp; AI</p>
+        </div>
+        <svg class="hero-art" viewBox="0 0 280 240" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#c3b6ff"/><stop offset="1" stop-color="#65dfda"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#orbit)" stroke-width="1.5">
+            <ellipse cx="140" cy="120" rx="112" ry="46" transform="rotate(-28 140 120)"/>
+            <ellipse cx="140" cy="120" rx="112" ry="46" transform="rotate(28 140 120)"/>
+            <ellipse cx="140" cy="120" rx="46" ry="105"/>
+            <circle cx="140" cy="120" r="71" opacity=".45"/>
+          </g>
+          <circle cx="140" cy="120" r="13" fill="#c3b6ff"/>
+          <circle cx="46" cy="91" r="6" fill="#65dfda"/>
+          <circle cx="221" cy="153" r="6" fill="#c3b6ff"/>
+          <circle cx="140" cy="15" r="4" fill="#65dfda"/>
+        </svg>
+      </section>
+      <section class="section" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <p class="eyebrow">Core toolkit</p>
+          <h2 id="skills-title">Technical Skills</h2>
+        </div>
+        <ul class="skills"><li>React</li><li>Python/FastAPI</li><li>AWS</li></ul>
+      </section>
+      <section class="section" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="projects-title">Featured Projects</h2>
+        </div>
+        <div class="projects">
+          <details class="project">
+            <summary>
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 15l5-5 4 3 6-8"/><path d="M15 5h5v5"/></svg>
+              </span>
+              <span><span class="project-title">UK Wind Analytics Dashboard</span><span class="project-hint">Energy data visualization</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="project-body">
+              <p>A full-stack dashboard comparing forecasted and actual UK wind power generation for January 2026. It uses the Elexon BMRS API and calculates performance metrics including Mean Absolute Error (MAE) and mean forecast bias.</p>
+              <div class="stack-label">Technology stack</div>
+              <ul class="stack"><li>React</li><li>Python</li><li>FastAPI</li><li>Pandas</li><li>Docker</li></ul>
+              <a class="repo-link" href="https://github.com/Taniya224/wind-signal-482" target="_blank" rel="noopener noreferrer" aria-label="View UK Wind Analytics Dashboard on GitHub (opens in a new tab)">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="project">
+            <summary>
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="5" height="6" rx="1"/><rect x="16" y="3" width="5" height="6" rx="1"/><rect x="16" y="15" width="5" height="6" rx="1"/><path d="M8 12h4V6h4M12 12v6h4"/></svg>
+              </span>
+              <span><span class="project-title">AI Transaction Pipeline</span><span class="project-hint">Intelligent data processing</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="project-body">
+              <p>An asynchronous transaction-processing application that accepts CSV uploads, processes transactions through Redis queues and RQ workers, and uses AI for transaction categorisation, anomaly detection, risk scoring and summaries.</p>
+              <div class="stack-label">Technology stack</div>
+              <ul class="stack"><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Redis</li><li>RQ</li><li>Pandas</li><li>Docker</li><li>Gemini API</li></ul>
+              <a class="repo-link" href="https://github.com/Taniya224/AI-Transaction-Pipeline" target="_blank" rel="noopener noreferrer" aria-label="View AI Transaction Pipeline on GitHub (opens in a new tab)">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="contact-title">
+        <div class="contact">
+          <div><p class="eyebrow" style="color:var(--accent);margin:0">Get in touch</p><h2 id="contact-title">Contact</h2><p>taniyadas6002@gmail.com</p></div>
+          <div class="contact-actions">
+            <button id="copy-email" class="copy" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+              Copy email
+            </button>
+
+            <a class="social" href="https://www.linkedin.com/in/taniya-das-137b84359/" target="_blank" rel="noopener noreferrer" aria-label="Taniya Das on LinkedIn (opens in a new tab)">LinkedIn</a>
+            <a class="social" href="https://github.com/Taniya224" target="_blank" rel="noopener noreferrer" aria-label="Taniya Das on GitHub (opens in a new tab)">GitHub</a>
+          </div>
+        </div>
+        <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer>© Taniya Das · Software Engineering Portfolio</footer>
+  </div>
+  <script>
+    const themeButton = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    function updateThemeButton() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+      themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    themeButton.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('taniya-theme', next); } catch (error) {}
+      updateThemeButton();
+    });
+    updateThemeButton();
+
+    const email = 'taniyadas6002@gmail.com';
+    const copyStatus = document.getElementById('copy-status');
+    function copyFallback() {
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } finally {
+        field.remove();
+        document.getElementById('copy-email').focus();
+      }
+      return copied;
+    }
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch (error) {}
+      if (!copied) {
+        try { copied = copyFallback(); } catch (error) {}
+      }
+      copyStatus.textContent = copied ? 'Email copied to clipboard.' : 'Could not copy automatically. Please select the email above.';
+    });
+  </script>
+</body>
+</html>
